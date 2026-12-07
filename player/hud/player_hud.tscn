@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ds62on2wvwl85"]
+
+[ext_resource type="Script" uid="uid://bdpm5x0k42758" path="res://player/hud/player_hud.gd" id="1_xe0d6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vai5t"]
+bg_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=1635028571]
+script = ExtResource("1_xe0d6")
+
+[node name="Root" type="Control" parent="." unique_id=1295931429]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="Panel" parent="Root" unique_id=1714427080]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vai5t")
+
+[node name="Prompt" type="Label" parent="Root" unique_id=1565745565]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = 36.0
+offset_right = 400.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+text = "[E] Use"
+horizontal_alignment = 1

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cctule1f7xg3m"]
+
+[ext_resource type="Script" uid="uid://bwkk5fqm6gv2c" path="res://ui/pause_menu/pause_menu.gd" id="1_mnjdh"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2037248983]
+process_mode = 3
+layer = 100
+script = ExtResource("1_mnjdh")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=926813907]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=135833754]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1779200801]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=1419165949]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=215679838]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Buttons" unique_id=1669993530]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="SceneLabel" type="Label" parent="Center/Panel/Margin/Buttons" unique_id=1675205984]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+text = "res://"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/Margin/Buttons" unique_id=1719312244]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 46)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Center/Panel/Margin/Buttons" unique_id=1867642009]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 46)
+layout_mode = 2
+text = "Restart scene"
+
+[node name="LauncherButton" type="Button" parent="Center/Panel/Margin/Buttons" unique_id=1308587813]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 46)
+layout_mode = 2
+text = "Back to scene list"
+
+[node name="QuitButton" type="Button" parent="Center/Panel/Margin/Buttons" unique_id=871095565]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 46)
+layout_mode = 2
+text = "Quit to desktop"

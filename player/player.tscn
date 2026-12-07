@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bqwl56tcck4uy"]
+
+[ext_resource type="Script" uid="uid://ignya0b1w77k" path="res://player/player.gd" id="1_g1dw6"]
+[ext_resource type="Script" uid="uid://cw3fpjy2kectl" path="res://interaction/interactor.gd" id="2_yw30f"]
+[ext_resource type="PackedScene" uid="uid://ds62on2wvwl85" path="res://player/hud/player_hud.tscn" id="3_qjkh3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g6k8r"]
+resource_local_to_scene = true
+radius = 0.3
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_boad6"]
+radius = 0.28
+
+[node name="Player" type="CharacterBody3D" unique_id=344217262]
+collision_layer = 2
+script = ExtResource("1_g1dw6")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1219738719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_g6k8r")
+
+[node name="Head" type="Node3D" parent="." unique_id=2098673176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=363701758]
+physics_interpolation_mode = 2
+current = true
+
+[node name="Interactor" type="RayCast3D" parent="Head/Camera" unique_id=2059312812]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 5
+collide_with_areas = true
+script = ExtResource("2_yw30f")
+
+[node name="StandCheck" type="ShapeCast3D" parent="." unique_id=1773522632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_boad6")
+target_position = Vector3(0, 0.7, 0)
+max_results = 1
+
+[node name="HUD" parent="." unique_id=1635028571 instance=ExtResource("3_qjkh3")]

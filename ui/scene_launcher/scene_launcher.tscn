@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://3cmthb5hflj8"]
+
+[ext_resource type="Script" uid="uid://beqilblhvl50n" path="res://ui/scene_launcher/scene_launcher.gd" id="1_r0bfy"]
+
+[node name="SceneLauncher" type="Control" unique_id=862642810]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r0bfy")
+
+[node name="Background" type="ColorRect" parent="." unique_id=457982459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08235294, 0.09019608, 0.10980392, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1888166754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=94944845]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margin/Layout" unique_id=181437774]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Project name"
+
+[node name="Subtitle" type="Label" parent="Margin/Layout" unique_id=1347368845]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "Scene launcher: pick a scene to run"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Layout" unique_id=1839292362]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LevelList" type="VBoxContainer" parent="Margin/Layout/Scroll" unique_id=1414136312]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EmptyLabel" type="Label" parent="Margin/Layout" unique_id=872497922]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+text = "No scenes found in res://levels yet."
+
+[node name="Hint" type="Label" parent="Margin/Layout" unique_id=707837293]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 0.45)
+text = "In a scene, Esc opens the pause menu, which can bring you back here."
+
+[node name="QuitButton" type="Button" parent="Margin/Layout" unique_id=1487311369]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Quit"

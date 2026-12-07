@@ -1,0 +1,12 @@
+# Godot 4 cache and imported data (regenerated when the project is opened)
+.godot/
+/android/
+
+# Exported builds
+/build/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*~
