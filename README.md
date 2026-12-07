@@ -37,6 +37,7 @@ interaction/          Interactable (the thing you use) and Interactor (the playe
 levels/               One folder per level; everything here shows up in the launcher
   sample_room/          Two-room test level set up for light baking
 player/               Drop-in first-person player and its HUD
+tools/                Scripts for working on the project; hidden from Godot by .gdignore
 ui/
   pause_menu/           Global pause menu (autoload "PauseMenu")
   scene_launcher/       Start screen that lists the levels (the project's main scene)
@@ -87,6 +88,16 @@ What is in the scene to test with:
 For your own geometry: a mesh needs a second UV channel to be baked. For primitive meshes tick **Add UV2**; for imported models set *Meshes > Light Baking* to *Static Lightmaps* in the Import dock. Lightmap resolution is controlled by `texel_scale` on the LightmapGI node (2 in the sample).
 
 The sample level also has a doorway, a low crawl opening, a ramp and a platform for trying out the player.
+
+## Automated check
+
+`tools/smoke_test.gd` plays through the basics (launcher, movement, look, crouch, jump, interaction, pause menu) and exits with 0 when everything passed. Run it from the project folder through `tools/run_hidden.py`, which gives the game a real window and GPU but keeps it off your desktop: nothing appears, focus stays where it is, and the mouse is left alone (Windows only, needs Python 3).
+
+```
+python tools/run_hidden.py <path to godot.exe> --path . --disable-vsync --fixed-fps 60 --script tools/smoke_test.gd
+```
+
+Add `-- --shots=<folder>` to save screenshots along the way. `run_hidden.py` is not specific to this project and works for any program.
 
 ## Notes
 
